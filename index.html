@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback Portal | LPU</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <p class="eyebrow">LOVELY PROFESSIONAL UNIVERSITY</p>
+            <h1>Course Feedback Portal</h1>
+            <p class="header-subtitle">Your feedback helps us make learning better.</p>
+        </div>
+    </header>
+    <main class="container">
+        <section class="panel role-panel">
+            <div class="field"><label for="role"> access role</label><select id="role">
+                    <option value="student">Student view</option>
+                    <option value="instructor">Instructor view</option>
+                    <option value="admin">Admin view</option>
+                </select></div>
+        </section>
+        <section class="panel feedback-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WE VALUE YOUR OPINION</p>
+                    <h2>Share Your Feedback</h2>
+                    <p class="section-description">Anonymous ratings and comments help improve courses.</p>
+                </div><span class="heading-icon"></span>
+            </div>
+            <form id="feedbackForm">
+                <div class="form-grid">
+                    <div class="field"><label for="course">Course</label><select id="course" required>
+                            <option value="">Choose a course</option>
+                            <option>Web Development</option>
+                            <option>Data Structures</option>
+                            <option>Database Management</option>
+                            <option>Computer Networks</option>
+                        </select></div>
+                    <div class="field"><label for="instructor">Instructor</label><select id="instructor" required>
+                            <option value="">Choose an instructor</option>
+                            <option>Dr. A Sharma</option>
+                            <option>Dr. Amit Mahajan</option>
+                            <option>Dr. S Gupta</option>
+                        </select></div>
+                    <div class="field"><label for="rating1">Course Content</label><select id="rating1" class="rating"
+                            required>
+                            <option value="">Select rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Very Poor</option>
+                        </select></div>
+                    <div class="field"><label for="rating2">Teaching Quality</label><select id="rating2" class="rating"
+                            required>
+                            <option value="">Select rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Very Poor</option>
+                        </select></div>
+                    <div class="field full-width"><label for="rating3">Learning Material</label><select id="rating3"
+                            class="rating" required>
+                            <option value="">Select rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Very Poor</option>
+                        </select></div>
+                    <div class="field full-width"><label for="comment">Comments <span
+                                class="optional">(optional)</span></label><textarea id="comment" rows="4"
+                            placeholder="Tell us what went well or what could be improved..."></textarea></div>
+                </div>
+                <button type="submit" class="submit-button">Submit Feedback <span>→</span></button>
+                <p id="result" class="form-message" role="status"></p>
+            </form>
+        </section>
+        <section class="panel analytics-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AT A GLANCE</p>
+                    <h2>Response Analytics</h2>
+                    <p class="section-description">Summary of submitted feedback.</p>
+                </div><span class="heading-icon">▥</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><span class="stat-label">Total Feedback</span>
+                    <p class="stat-value" id="total">0</p><span class="stat-note">Responses received</span>
+                </div>
+                <div class="stat-card accent-card"><span class="stat-label">Average Rating</span>
+                    <p class="stat-value"><span id="average">0.00</span><span class="out-of"> / 5</span></p><span
+                        class="stat-note">Across all responses</span>
+                </div>
+            </div>
+            <div class="field dashboard-field"><label for="courseFilter">Compare courses</label><select
+                    id="courseFilter">
+                    <option value="all">All courses</option>
+                    <option>Web Development</option>
+                    <option>Data Structures</option>
+                    <option>Database Management</option>
+                    <option>Computer Networks</option>
+                </select></div>
+            <div id="courseAnalytics" class="analytics-list"></div>
+        </section>
+        <section class="panel comments-panel">
+            <div class="section-heading comments-heading">
+                <div>
+                    <p class="eyebrow">STUDENT VOICES</p>
+                    <h2>Recent Feedback</h2>
+                    <p class="section-description">Anonymous responses, with course and instructor labels.</p>
+                </div><span class="comment-count" id="commentCount">0 entries</span>
+            </div>
+            <div id="comments" class="comments-list">
+                <div class="empty-state"><span>✎</span>
+                    <p>No feedback submitted yet.</p><small>Be the first to share your experience.</small>
+                </div>
+            </div>
+        </section>
+        <section class="panel dashboard-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">INSTRUCTOR VIEW</p>
+                    <h2>Instructor Dashboard</h2>
+                    <p class="section-description">Select an instructor to see their course feedback summary.</p>
+                </div><span class="heading-icon">⌂</span>
+            </div>
+            <div class="dashboard-controls">
+                <div class="field"><label for="instructorFilter">Instructor</label><select id="instructorFilter">
+                        <option value="all">All instructors</option>
+                        <option>Dr. A Sharma</option>
+                        <option>Dr. Amit Mahajan</option>
+                        <option>Dr. S Gupta</option>
+                    </select></div><button id="exportButton" class="secondary-button">Export CSV</button>
+            </div>
+            <div id="instructorAnalytics" class="analytics-list"></div>
+        </section>
+        <section class="panel admin-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PORTAL SETTINGS</p>
+                    <h2>Question Management & Access Control</h2>
+                    <p class="section-description">Demo controls to add a rating question and switch dashboard
+                        visibility.</p>
+                </div><span class="heading-icon">⚙</span>
+            </div>
+            <div class="dashboard-controls">
+                <div class="field"><label for="newQuestion">Add a rating question (admin)</label><input id="newQuestion"
+                        type="text" placeholder="e.g. Class engagement"></div><button id="addQuestion"
+                    class="secondary-button">Add question</button>
+            </div>
+            <p id="adminMessage" class="form-message"></p>
+            <div id="extraQuestions"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; Made By Team Learners | All Rights Reserved</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
